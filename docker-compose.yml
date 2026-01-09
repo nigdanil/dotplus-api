@@ -1,0 +1,26 @@
+name: ${COMPOSE_PROJECT_NAME}
+
+services:
+  dotplus-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${DOTPLUS_BIND_IP}:${DOTPLUS_PORT}:8787"
+    environment:
+      APP_PORT: "8787"
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB}"
+      MAX_CONCURRENCY: "${MAX_CONCURRENCY}"
+      DOTPLUS_BIN: "${DOTPLUS_BIN}"
+
+      # --- auth (API key) ---
+      AUTH_ENABLED: "${AUTH_ENABLED}"
+      API_KEYS: "${API_KEYS}"
+
+      # --- in-memory ring logs ---
+      LOG_CAPACITY: "${LOG_CAPACITY}"
+      ERROR_CAPACITY: "${ERROR_CAPACITY}"
+      TRUST_PROXY_HEADERS: "${TRUST_PROXY_HEADERS}"
+    tmpfs:
+      - /tmp

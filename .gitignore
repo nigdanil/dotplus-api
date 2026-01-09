@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# outputs / artifacts
+*.zip
+*.log
+result.*
+out/
+tmp/
+data/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Go
+*.exe
+*.test
+*.out
+/bin

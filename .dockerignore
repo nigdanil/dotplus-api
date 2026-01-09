@@ -1,0 +1,9 @@
+.git
+.vscode
+.idea
+.env
+*.zip
+*.log
+out
+tmp
+data
